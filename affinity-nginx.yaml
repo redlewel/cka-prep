@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: null
+  labels:
+    run: nginx-a
+  name: nginx-a
+spec:
+  containers:
+  - image: nginx
+    name: nginx-a
+    resources: {}
+  affinity: 
+    podAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions: 
+          - key: run
+            operator: In
+            values: 
+            - nginx
+        topologyKey: "kubernetes.io/hostname"
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}

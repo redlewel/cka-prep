@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: overloaded
+  name: overloaded
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: overloaded
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: overloaded
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+        resources: 
+          requests:
+            cpu: "250m"
+            memory: "600Mi"
+      initContainers:
+        - command: 
+          - sh
+          - -c
+          - sleep 1d
+          restartPolicy: Always
+          image: busybox
+          name: overload
+          resources: 
+            requests:
+              cpu: "250m"
+              memory: "600Mi"
+
+status: {}
